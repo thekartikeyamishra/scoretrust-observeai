@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+/*
+ * Visual direction: a measurement instrument, not a marketing dashboard.
+ * Cool paper, navy ink, hairline rules, tabular numerals everywhere. The only
+ * saturated colour in the interface is a verdict — so colour always means
+ * something.
+ */
+@theme {
+  --color-paper: #edf0f5;
+  --color-surface: #ffffff;
+  --color-ink: #101a2c;
+  --color-muted: #5b6880;
+  --color-faint: #8a94a8;
+  --color-rule: #cbd4e1;
+  --color-rule-strong: #a9b5c8;
+
+  --color-cleared: #0b6e5f;
+  --color-cleared-wash: #e2efec;
+  --color-review: #a76a08;
+  --color-review-wash: #f6eddd;
+  --color-quarantine: #a32347;
+  --color-quarantine-wash: #f7e4e9;
+  --color-unknown: #6b7590;
+  --color-unknown-wash: #e8ebf1;
+
+  --font-display: "IBM Plex Sans Condensed", "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", "Consolas", monospace;
+}
+
+html {
+  background-color: var(--color-paper);
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Numbers are data. They align in columns and never reflow between renders. */
+.tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* Small capitalised labels that name a region of the page. */
+.eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-faint);
+}
+
+.rule {
+  border-color: var(--color-rule);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* The confidence band draws itself in on load, left to right, once. */
+@keyframes band-in {
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+.band-in {
+  transform-origin: left center;
+  animation: band-in 620ms cubic-bezier(0.22, 0.68, 0.24, 1) both;
+}

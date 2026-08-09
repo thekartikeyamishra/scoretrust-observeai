@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="ScoreTrust">
+  <title>ScoreTrust</title>
+  <rect width="32" height="32" fill="#101a2c"/>
+  <!-- A confidence band: the product's core idea at 32 pixels. -->
+  <line x1="4" y1="16" x2="28" y2="16" stroke="#5b6880" stroke-width="1"/>
+  <rect x="9" y="13" width="14" height="6" fill="#0b6e5f"/>
+  <rect x="17" y="11" width="2" height="10" fill="#edf0f5"/>
+</svg>

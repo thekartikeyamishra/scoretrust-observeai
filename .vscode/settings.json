@@ -1,0 +1,7 @@
+{
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "editor.formatOnSave": true,
+  "editor.codeActionsOnSave": { "source.organizeImports": "explicit" },
+  "files.eol": "\n",
+  "search.exclude": { "**/node_modules": true, "**/.next": true }
+}
